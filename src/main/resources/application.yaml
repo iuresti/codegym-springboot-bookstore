@@ -1,0 +1,18 @@
+# Servi archivos estáticos desde src/main/resources/public
+#  spring.web.resources.static-locations=classpath:/public/
+#  spring.web.resources.cache.period=0
+
+# Headers para storage
+#  server.servlet.session.cookie.http-only=false
+#  server.servlet.session.cookie.secure=false
+
+spring:
+  application:
+    name: demo2
+
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ejemplo Thymeleaf</title>
+</head>
+<body>
+
+<h1 th:text="'Hola, ' + ${name} + '!'"></h1>
+
+<h2>Lista de tecnologías:</h2>
+<ul>
+    <li th:each="item : ${items}" th:text="${item}"></li>
+</ul>
+
+</body>
+</html>
