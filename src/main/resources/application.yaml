@@ -9,6 +9,11 @@
 spring:
   application:
     name: demo2
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bookstore
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres
 
 server:
   servlet:
