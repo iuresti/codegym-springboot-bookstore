@@ -53,9 +53,14 @@ public class BookService {
     }
 
     public List<BookDto> findAll() {
+
+        log.info("Find all books in service");
+
         return bookRepository.findAll().stream()
                 .map(entity -> {
                     BookDto bookDto = new BookDto();
+
+                    log.info("Building book block {}", entity.getTitle());
 
                     BeanUtils.copyProperties(entity, bookDto);
 

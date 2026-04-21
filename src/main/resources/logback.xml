@@ -15,7 +15,21 @@
             <maxHistory>30</maxHistory>
         </rollingPolicy>
         <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+
+            <!-- Nombre del campo mensaje -->
+            <fieldNames>
+                <message>message</message>
+            </fieldNames>
+
+            <!-- Incluir MDC automáticamente -->
             <includeMdc>true</includeMdc>
+
+            <!-- Formato de fecha ISO (recomendado para ELK / CloudWatch) -->
+            <timeZone>UTC</timeZone>
+
+            <!-- Opcional: acortar nombres -->
+            <shortenedLoggerNameLength>36</shortenedLoggerNameLength>
+
         </encoder>
     </appender>
 

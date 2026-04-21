@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class BookController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<BookDto> save(@RequestBody BookDto book) {
         log.info("Save request for book {}", book);
 
@@ -31,6 +33,8 @@ public class BookController {
 
     @GetMapping
     public List<BookDto> findAll() {
+        log.info("Find all books");
+
         return bookService.findAll();
     }
 
@@ -40,6 +44,7 @@ public class BookController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteById(@PathVariable("id") String bookId) {
 
         bookService.delete(bookId);
@@ -48,6 +53,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<BookDto> updateBook(@PathVariable("id") String bookId, @RequestBody BookDto book) {
 
         book.setId(bookId);

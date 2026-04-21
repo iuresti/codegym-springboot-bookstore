@@ -1,4 +1,4 @@
-package codegym.springboot.demo2.controller;
+package codegym.springboot.demo2.filters;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,7 +28,7 @@ public class LoggingFilter implements Filter {
             HttpServletResponse httpResp = (HttpServletResponse) response;
             log.info("Response status code: {}", httpResp.getStatus());
         } finally {
-            MDC.remove("correlationId");
+            MDC.clear();
         }
 
 

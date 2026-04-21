@@ -13,13 +13,10 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
-@Inheritance(strategy = InheritanceType.JOINED)
-@SuperBuilder
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@DiscriminatorColumn(name = "user_type")
 public class User {
 
     @Id
@@ -38,4 +35,8 @@ public class User {
     @LastModifiedDate
     @Column(name = "last_update_date")
     private LocalDate lastUpdateDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private Role role;
 }
